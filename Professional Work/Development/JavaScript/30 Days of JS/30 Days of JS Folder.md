@@ -1,0 +1,22 @@
+ TOPICS->
+
+1.  Doubts [[JavaScript Doubts.canvas]] 
+2.  Lexical Scoping and Closures in JS [[Javascript Q1]]
+3.  All types of functions in JS [[JavaScript Q2]]
+4.  Arrow Functions Explained and Difference b/w Arrow and Normal functions [[JavaScript Q3]]
+5.  Spread Operator [[JavaScript Q4]] 
+6.  Rest Parameters (`...args`) [[JavaScript Q5]]
+7.  Equality & Inequality Operators + ERROR HANDLING [[JavaScript Q6]]
+8.  Higher Order Array Loops , MAPS [[JavaScript Q17]]
+9.  Events, Event Handling, Event Propagation [[JavaScript Q8]] 
+10. JavaScript Global Execution Context Explained, Hoisting and TDZ , Call Stack, Event Loop , Queues [[JavaScript Q9]]
+11. Async JavaScript fundamentals [[JavaScript Q10]]
+12. Promises , Async/Await, , Fetch  [[JavaScript Q11]]
+13. Fetch and Callbacks [[JavaScript Q16]] 
+14. Object Literals and Constructor Functions {OOPS} [[JavaScript Q12|JavaScript Q12]]  
+15. Prototypes, Inheritance, Prototypal Inheritance, Property Injection in Objects , Arrays , Strings etc. , Discussion on its hierarchy  {OOPS} [[JavaScript Q13]]
+16. Call and this {OOPS} [[JavaScript Q14]]
+17. Class constructor , inheritance and static properties , Bind [[JavaScript Q15]]
+18. Filter , map and reduce [[JavaScript Q7]]
+19. IIFE [[JavaScript Q20]]
+20. 

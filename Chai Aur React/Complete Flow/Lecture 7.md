@@ -1,0 +1,1 @@
+rfc-> react functional component , gives a boiler template when u type this in your jsx file.

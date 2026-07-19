@@ -1,0 +1,154 @@
+```js
+const express = require("express");
+const fs = require("fs");
+const users = require("./MOCK_DATA.json");
+
+const app = express();
+const PORT = 8000;
+
+// Middleware
+// Parses x-www-form-urlencoded data sent from Postman/Form
+app.use(express.urlencoded({ extended: false }));
+
+// Returns all users as JSON (REST API)
+app.get("/api/users", (req, res) => {
+    return res.json(users);
+});
+
+// Returns an HTML page with a list of user names
+app.get("/users", (req, res) => {
+    const html = `
+    <ul>
+        ${users
+            .map((user) => `<li>${user.first_name}</li>`)
+            .join("")}
+    </ul>
+    `;
+
+    return res.send(html);
+});
+
+// Dynamic Route Parameter - Get user by ID
+app.get("/api/users/:id", (req, res) => {
+    const id = Number(req.params.id);
+
+    const user = users.find((user) => {
+        return user.id === id;
+    });
+
+    if (!user) {
+        return res.status(404).json({
+            message: "User not found",
+        });
+    }
+
+    return res.json(user);
+});
+
+// Create a new user
+app.post("/api/users", (req, res) => {
+    // Data sent from Postman/Form
+    const body = req.body;
+
+    // Add new user to the array
+    users.push({
+        ...body,
+        id: users.length + 1,
+    });
+
+    // Save updated array back to MOCK_DATA.json
+    fs.writeFile(
+        "./MOCK_DATA.json",
+        JSON.stringify(users, null, 2),
+        (err) => {
+            if (err) {
+                return res.status(500).json({
+                    message: "Failed to save user",
+                });
+            }
+
+            return res.status(201).json({
+                status: "success",
+                message: "User created successfully",
+            });
+        }
+    );
+});
+
+// Update an existing user
+app.patch("/api/users/:id", (req, res) => {
+    // TODO: Update user with given ID
+    return res.json({ status: "pending" });
+});
+
+// Delete a user
+app.delete("/api/users/:id", (req, res) => {
+    // TODO: Delete user with given ID
+    return res.json({ status: "pending" });
+});
+
+/*
+Alternative Cleaner Syntax using app.route()
+
+app.route("/api/users")
+    .get((req, res) => {
+        return res.json(users);
+    })
+    .post((req, res) => {
+        const body = req.body;
+
+        users.push({
+            ...body,
+            id: users.length + 1,
+        });
+
+        fs.writeFile(
+            "./MOCK_DATA.json",
+            JSON.stringify(users, null, 2),
+            (err) => {
+                if (err) {
+                    return res.status(500).json({
+                        message: "Failed to save user",
+                    });
+                }
+
+                return res.status(201).json({
+                    status: "success",
+                    message: "User created successfully",
+                });
+            }
+        );
+    });
+
+app.route("/api/users/:id")
+    .get((req, res) => {
+        const id = Number(req.params.id);
+
+        const user = users.find((user) => user.id === id);
+
+        if (!user) {
+            return res.status(404).json({
+                message: "User not found",
+            });
+        }
+
+        return res.json(user);
+    })
+    .patch((req, res) => {
+        // TODO: Update user with given ID
+        return res.json({ status: "pending" });
+    })
+    .delete((req, res) => {
+        // TODO: Delete user with given ID
+        return res.json({ status: "pending" });
+    });
+*/
+
+const server = app.listen(PORT, () => {
+    console.log(`Server started listening at port: ${PORT}`);
+});
+
+server.on("error", (err) => {
+    console.error("❌ Server Error:", err);
+});
+```
